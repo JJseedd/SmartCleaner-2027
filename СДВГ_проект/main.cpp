@@ -2,9 +2,20 @@
 #include <iostream>
 #include "FileItem.h"
 #include "Scanner.h"
+
+#ifdef _WIN32
+#include <Windows.h>
+#endif
+
 using namespace std;
 
 int main() {
+
+#ifdef _WIN32
+	SetConsoleCP(1251);
+	SetConsoleOutputCP(1251);
+#endif
+
 	string target;
 	cout << "Enter folder to scan: ";
 	getline(cin, target);
